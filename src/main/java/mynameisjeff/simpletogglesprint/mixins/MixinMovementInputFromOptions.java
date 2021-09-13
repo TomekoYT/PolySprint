@@ -18,28 +18,18 @@
 
 package mynameisjeff.simpletogglesprint.mixins;
 
-import mynameisjeff.simpletogglesprint.core.Config;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.settings.GameSettings;
+import mynameisjeff.simpletogglesprint.core.UtilsKt;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.util.MovementInput;
 import net.minecraft.util.MovementInputFromOptions;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(MovementInputFromOptions.class)
 public abstract class MixinMovementInputFromOptions extends MovementInput {
-
-    @Shadow @Final private GameSettings gameSettings;
-    @Unique private final Minecraft mc = Minecraft.getMinecraft();
-
     @Redirect(method = "updatePlayerMoveState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/settings/KeyBinding;isKeyDown()Z"))
     private boolean setSneakState(KeyBinding keyBinding) {
-        return keyBinding.isKeyDown() || (mc.currentScreen == null && Config.enabledToggleSneak && Config.toggleSneakState && keyBinding == this.gameSettings.keyBindSneak);
+        return UtilsKt.shouldSetSneak(keyBinding);
     }
-
 }
