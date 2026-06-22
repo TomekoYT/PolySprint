@@ -18,7 +18,7 @@
 
 package org.polyfrost.polysprint.mixins.event;
 
-import dev.deftu.omnicore.api.client.OmniClient;
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 import org.polyfrost.oneconfig.api.event.v1.EventManager;
 import org.polyfrost.polysprint.client.SprintStateEvent;
@@ -31,7 +31,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class Mixin_SprintEvent_2EletricBoogaloo {
     @Inject(method = "setSprinting", at = @At("HEAD"))
     private void onSetSprinting(boolean sprinting, CallbackInfo ci) {
-        if ((Object) this != OmniClient.getPlayer()) {
+        if ((Object) this != Minecraft.getInstance().player) {
             return;
         }
 
